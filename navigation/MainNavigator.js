@@ -16,8 +16,6 @@ import BASE_URL from "../constants/base_url";
 import { setMessageData } from "../store/messageSlice";
 import GroupedMessageScreen from "../screens/GroupedMessageScreen";
 import MessageDetailScreen from "../screens/MessageDetailScreen";
-import { initFirebase } from "../utils/firebaseConfig";
-import messaging from "@react-native-firebase/messaging";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -82,22 +80,8 @@ const MainNavigator = () => {
   const userData = useSelector((state) => state.auth.userData);
 
   useEffect(() => {
-    initFirebase();
-
-    const requestPermission = async () => {
-      const authStatus = await messaging().requestPermission();
-      const enabled =
-        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
-      if (enabled) {
-        console.log("Authorization status:", authStatus);
-      } else {
-        Alert.alert("알림 권한이 없습니다", "설정에서 알림을 허용해주세요.");
-      }
-    };
-
-    requestPermission();
+    // Push notification permission previously requested via Firebase Messaging.
+    // Removed for Expo Go compatibility; can be reimplemented with expo-notifications.
     setIsLoading(false);
   }, []);
 

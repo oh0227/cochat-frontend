@@ -7,10 +7,8 @@ import {
   ScrollView,
   Alert,
 } from "react-native";
-import messaging from "@react-native-firebase/messaging";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchData } from "../utils/actions/messageActions";
-import { addMessage } from "../store/messageSlice";
 import MessageItem from "../components/MessageItem";
 import { updateUserPreference } from "../utils/actions/userActions";
 
@@ -49,33 +47,8 @@ const GroupedMessageScreen = (props) => {
     dispatch(fetchData(userData.cochat_id));
   }, [dispatch, userData?.cochat_id]);
 
-  useEffect(() => {
-    const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-      const data = remoteMessage.data;
-
-      const newMessage = {
-        gmail_message_id: data.gmail_message_id,
-        sender_id: data.sender_id,
-        receiver_id: data.receiver_id,
-        content: data.content,
-        timestamp: data.timestamp,
-        icon: data.icon,
-        iconColor: data.iconColor,
-        category: data.category,
-        messenger: data.messenger,
-        recommended: data.recommended === "true",
-        liked: false,
-      };
-
-      dispatch(addMessage(newMessage));
-
-      if (newMessage.recommended) {
-        Alert.alert(data.subject || "새 메일", data.content?.slice(0, 50));
-      }
-    });
-
-    return unsubscribe;
-  }, []);
+  // 포그라운드 푸시 알림 수신(Firebase Messaging) 제거됨.
+  // 추후 expo-notifications로 재구현 가능.
 
   const handleLike = async (msg) => {
     try {

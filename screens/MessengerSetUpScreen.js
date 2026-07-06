@@ -14,7 +14,6 @@ import { MESSENGERS } from "../constants/messengers";
 import { useSelector } from "react-redux";
 import BASE_URL from "../constants/base_url";
 import axios from "axios";
-import messaging from "@react-native-firebase/messaging";
 
 const MessengerSetupScreen = (props) => {
   const [connectedAccounts, setConnectedAccounts] = useState([]);
@@ -75,21 +74,8 @@ const MessengerSetupScreen = (props) => {
   };
 
   const handleComplete = () => {
-    messaging()
-      .getToken()
-      .then((token) => {
-        return axios.post(`${BASE_URL}/register-fcm-token`, {
-          cochat_id: userData.cochat_id,
-          fcm_token: token,
-        });
-      })
-      .then((res) => {
-        console.log("✅ FCM 토큰 등록 성공", res.data);
-      })
-      .catch((err) => {
-        console.error("❌ FCM 등록 실패:", err.response?.data || err.message);
-      });
-
+    // FCM 토큰 등록(Firebase Messaging) 제거됨.
+    // 추후 expo-notifications로 재구현 가능.
     props.navigation.navigate("AccountSetUp", { connectedAccounts });
   };
 

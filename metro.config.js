@@ -5,7 +5,7 @@ module.exports = (() => {
 
   const { transformer, resolver } = config;
 
-  // Firebase 및 CommonJS 호환
+  // CommonJS 호환
   resolver.sourceExts.push("cjs");
 
   // SVG 지원
